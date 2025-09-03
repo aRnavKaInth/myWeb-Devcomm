@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myDevcomm</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono:wght@400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-green: #00ff41;
+            --secondary-green: #00b82f;
+            --dark-bg: #0a0a0a;
+            --terminal-bg: #1a1a1a;
+            --glitch-pink: #ff00ff;
+            --glitch-cyan: #00ffff;
+        }
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: var(--primary-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Matrix Rain Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        /* Terminal Window Effect */
+        .terminal-window {
+            background: var(--terminal-bg);
+            border: 2px solid var(--primary-green);
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 1200px;
+            position: relative;
+            box-shadow: 0 0 20px var(--primary-green);
+        }
+        
+        .terminal-header {
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .terminal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-right: 20px;
+        }
+        
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+        }
+        
+        .btn:nth-child(2) { background: #ffbd2e; }
+        .btn:nth-child(3) { background: #27ca3f; }
+        
+        /* Navigation */
+        nav {
+            background: var(--terminal-bg);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--primary-green);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--glitch-cyan);
+            text-shadow: 0 0 10px var(--glitch-cyan);
+        }
+        
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: var(--glitch-pink);
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: var(--glitch-cyan);
+            z-index: -2;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitch-1 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(-2px, 2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, -2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(-2px, 2px); }
+        }
+        
+        /* Sections */
+        .section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px var(--primary-green);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px var(--primary-green);
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary-green);
+        }
+        
+        .typing-text {
+            border-right: 3px solid var(--primary-green);
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-green); }
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            background: var(--terminal-bg);
+            border: 1px solid var(--primary-green);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+            border-color: var(--glitch-cyan);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            filter: brightness(0.8) contrast(1.2);
+        }
+        
+        .gallery-item h3 {
+            margin: 15px 0 10px 0;
+            color: var(--glitch-cyan);
+        }
+        
+        .gallery-item p {
+            color: var(--secondary-green);
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-item {
+            background: var(--terminal-bg);
+            border: 1px solid var(--primary-green);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            border-color: var(--glitch-pink);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.3);
+        }
+        
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--glitch-cyan);
+        }
+        
+        .contact-item h3 {
+            margin-bottom: 10px;
+            color: var(--primary-green);
+        }
+        
+        .contact-item a {
+            color: var(--secondary-green);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-item a:hover {
+            color: var(--glitch-pink);
+            text-shadow: 0 0 10px var(--glitch-pink);
+        }
+        
+        /* Buttons */
+        .cta-button {
+            background: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 15px 30px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--primary-green);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .terminal-window {
+                margin: 10px;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--glitch-cyan);
+        }
+        
+        /* Terminal Prompt */
+        .terminal-prompt {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .terminal-prompt::before {
+            content: "arnav@cybernet:~$ ";
+            color: var(--glitch-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <div class="btn"></div>
+                <div class="btn"></div>
+                <div class="btn"></div>
+            </div>
+            NEURAL_INTERFACE v2.0.77 - SECURE CONNECTION ESTABLISHED
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#home">./home</a></li>
+                <li><a href="#about">./about</a></li>
+                <li><a href="#gallery">./portfolio</a></li>
+                <li><a href="#contact">./contact</a></li>
+            </ul>
+        </nav>
+        
+        <section id="home" class="hero section">
+            <div class="terminal-prompt typing-text">Initializing digital artist protocol...</div>
+            <h1 class="glitch" data-text="ARNAV.SINGH.KAINTH">ARNAV|SINGH|KAINTH</h1>
+            <p class="tagline">NFT CREATOR | DIGITAL ART</p>
+            <p style="margin: 30px 0; color: var(--secondary-green);">
+                Crafting dystopian futures through pixels and code.<br>
+            </p>
+            <a href="#gallery" class="cta-button">ACCESS PORTFOLIO</a>
+            <a href="#contact" class="cta-button">INITIATE CONTACT</a>
+        </section>
+        
+        <section id="about" class="section">
+            <h2 class="glitch" data-text="SYSTEM.INFO">SYSTEM.INFO</h2>
+            <div style="background: var(--terminal-bg); padding: 30px; border: 1px solid var(--primary-green); border-radius: 10px;">
+                <div class="terminal-prompt">Loading artist_profile.exe</div>
+                <p style="margin-bottom: 20px;">
+                    Greetings, fellow netrunner. I'm Arnav Singh Kainth, a digital artist specializing in cyberpunk aesthetics, 
+                    retro-futuristic designs, and synthwave visuals. My work bridges the gap between the analog past 
+                    and the digital future, creating immersive visual experiences that transport viewers to neon-lit 
+                    dystopian worlds.
+                </p>
+                <p style="margin-bottom: 20px;">
+                    From custom album covers for synthwave musicians to NFT collections exploring themes of 
+                    technological evolution, I transform concepts into stunning visual narratives. Each piece 
+                    is meticulously crafted with attention to detail, atmospheric lighting, and that distinctive 
+                    cyberpunk edge.
+                </p>
+                <p>
+                    <span style="color: var(--glitch-cyan);">SPECIALIZATIONS:</span> Album Artwork • NFT Creator • 
+                    Brand Identity • Poster Design • UI/UX Aesthetics
+                </p>
+            </div>
+        </section>
+        
+        <section id="gallery" class="section">
+            <h2 class="glitch" data-text="PORTFOLIO.DIR">PORTFOLIO.DIR</h2>
+            <div class="terminal-prompt">ls -la ./digital_creations/</div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://t4.ftcdn.net/jpg/04/90/49/79/360_F_490497900_Xh2GfIHN2JmP6A1yB6BQ0YGEtHswIgTm.jpg" alt="Neon Cityscape">
+                    <h3>NEON_METROPOLIS.png</h3>
+                    <p>A sprawling cyberpunk cityscape with towering skyscrapers bathed in neon light. Perfect for album covers or wall art.</p>
+                    <div class="price">$150 - $300</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1536431311719-398b6704d4cc?w=400&h=200&fit=crop" alt="Synthwave Portrait">
+                    <h3>CYBER_WARRIOR.jpg</h3>
+                    <p>Custom character design featuring augmented reality elements and retro-futuristic styling.</p>
+                    <div class="price">$200 - $400</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=400&h=200&fit=crop" alt="Digital Abstract">
+                    <h3>NEURAL_NETWORK.gif</h3>
+                    <p>Animated visualization of AI consciousness, perfect for tech startups and digital brands.</p>
+                    <div class="price">$250 - $500</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=400&h=200&fit=crop" alt="Retro Gaming">
+                    <h3>ARCADE_DREAMS.png</h3>
+                    <p>Nostalgic gaming aesthetic meets modern design. Available for licensing or custom variations.</p>
+                    <div class="price">$100 - $250</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=200&fit=crop" alt="Tech Interface">
+                    <h3>HUD_INTERFACE.svg</h3>
+                    <p>Holographic user interface design for games, apps, or futuristic presentations.</p>
+                    <div class="price">$180 - $350</div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=200&fit=crop" alt="Digital Portrait">
+                    <h3>NEON_PORTRAIT.jpg</h3>
+                    <p>Custom portrait with cyberpunk styling. Transform your photo into digital art masterpiece.</p>
+                    <div class="price">$120 - $280</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="section">
+            <h2 class="glitch" data-text="CONNECT.EXE">CONNECT.EXE</h2>
+            <div class="terminal-prompt">Establishing secure communication channels...</div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">📱</div>
+                    <h3>INSTAGRAM</h3>
+                    <a href="https://www.instagram.com/axnaavv/">@axnaavv</a>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Latest works & behind-the-scenes</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">✉️</div>
+                    <h3>EMAIL</h3>
+                    <a href="mailto:arnavs2730@gmail.com">arnavs2730@gmail.com</a>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Commission inquiries & collaborations</p>
+                </div>
+                
+                
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px; padding: 30px; background: var(--terminal-bg); border: 1px solid var(--primary-green); border-radius: 10px;">
+                <h3 style="color: var(--glitch-cyan); margin-bottom: 20px;">READY TO COLLABORATE?</h3>
+                <p style="margin-bottom: 30px;">
+                    Let’s blend art and technology to ignite the extraordinary. Ready to hack reality together?
+                </p>
+                <a href="mailto:arnavs2730@gmail.com" class="cta-button">INITIATE PROJECT</a>
+                <a href="https://www.instagram.com/axnaavv/" class="cta-button">VIEW GALLERY</a>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Matrix rain effect
+        function createMatrixRain() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            document.querySelector('.matrix-bg').appendChild(canvas);
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            
+            const font_size = 10;
+            const columns = canvas.width / font_size;
+            
+            const drops = [];
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 10, 10, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#00ff41';
+                ctx.font = font_size + 'px Share Tech Mono';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * font_size, drops[i] * font_size);
+                    
+                    if (drops[i] * font_size > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Initialize matrix effect when page loads
+        window.addEventListener('load', createMatrixRain);
+        
+        // Handle window resize for matrix effect
+        window.addEventListener('resize', () => {
+            const canvas = document.querySelector('.matrix-bg canvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+        
+        // Add typing effect to terminal prompts
+        document.addEventListener('DOMContentLoaded', function() {
+            const prompts = document.querySelectorAll('.terminal-prompt');
+            prompts.forEach((prompt, index) => {
+                setTimeout(() => {
+                    prompt.style.opacity = '1';
+                    prompt.style.animation = 'typing 2s steps(40, end), blink-caret 0.75s step-end infinite';
+                }, index * 500);
+            });
+        });
+    </script>
+</body>
+</html>
